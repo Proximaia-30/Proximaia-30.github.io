@@ -62,10 +62,20 @@ h2{margin:30px 0 4px;font-size:1.2rem;letter-spacing:-.02em;text-align:center}
 .svc::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:linear-gradient(180deg,var(--cyan),var(--purple))}
 .svc .nm{display:block;font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--cyan);font-weight:700;margin-bottom:6px;padding-top:2px}
 .svc b{display:block;font-size:1.1rem;line-height:1.25;letter-spacing:-.02em}
-.svc span{display:block;color:var(--mut);font-size:.85rem;margin-top:4px;line-height:1.45}
+.svc span::before{content:"Solução";display:block;font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;color:#a78bfa;font-weight:700;margin-bottom:3px}
+.svc span{display:block;color:var(--mut);font-size:.85rem;margin-top:10px;line-height:1.45}
 .svc em{font-style:normal;color:var(--cyan);font-size:.8rem;display:inline-block;margin-top:8px;font-weight:600}
 .svc u{text-decoration:none;display:inline-block;transition:transform .2s}
 .svc:hover u{transform:translateX(4px)}
+.calc{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.calc div{padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.05);border:1px solid rgba(160,190,255,.18)}
+.calc small{display:block;font-size:.68rem;color:var(--mut);letter-spacing:.02em}
+.calc strong{display:block;font-size:1.1rem;margin-top:3px;color:#fff;letter-spacing:-.02em}
+.calc .sv{grid-column:1/-1;border-color:rgba(34,211,238,.5);background:linear-gradient(120deg,rgba(47,107,255,.25),rgba(139,92,246,.25))}
+.calc .sv strong{font-size:1.5rem;color:var(--cyan)}
+.fn{margin-top:8px;font-size:.68rem;line-height:1.45;color:var(--mut);opacity:.85}
+.fn,.calc{display:block}
+.calc{display:grid}
 .lgpd{margin-top:22px;font-size:.74rem;color:var(--mut);line-height:1.5;text-align:center}
 footer{text-align:center;margin-top:20px;font-size:.82rem;color:var(--mut)}
 footer a{color:var(--txt);text-decoration:none;font-weight:600}
@@ -100,7 +110,7 @@ footer a{color:var(--txt);text-decoration:none;font-weight:600}
 <a class="svc" style="--i:7" href="https://wa.me/5521984735134?text=Ol%C3%A1%21%20Vim%20pelo%20link%20da%20Pr%C3%B3xima%20IA%20e%20quero%20saber%20mais%20sobre%20V%C3%ADdeos%20com%20IA." target="_blank" rel="noopener"><i>07</i><small class="nm">Vídeos com IA</small><b>Você sabe que precisa aparecer em vídeo. Só falta tempo, câmera e ideia.</b><span>A gente cria vídeos curtos com IA para o seu negócio aparecer nas redes, sem você precisar gravar.</span><em>Quero meus vídeos <u>→</u></em></a>
 <a class="svc" style="--i:8" href="https://wa.me/5521984735134?text=Ol%C3%A1%21%20Vim%20pelo%20link%20da%20Pr%C3%B3xima%20IA%20e%20quero%20saber%20mais%20sobre%20o%20Link%20Bio%20Pr%C3%B3." target="_blank" rel="noopener"><i>08</i><small class="nm">Link Bio Pró</small><b>Link na bio que parece lista de compras afasta cliente.</b><span>Uma página de links com a cara da sua marca, WhatsApp em destaque e visual premium. Você está olhando um exemplo agora.</span><em>Quero meu Link Bio Pró <u>→</u></em></a>
 <a class="svc" style="--i:9" href="https://wa.me/5521984735134?text=Ol%C3%A1%21%20Quero%20saber%20mais%20sobre%20a%20Pr%C3%B3xima%20Capta%C3%A7%C3%A3o%20e%20receber%20leads%20prontos%20toda%20semana." target="_blank" rel="noopener"><i>09</i><small class="nm">Próxima Captação</small><b>Ferramenta de comentário espera o cliente aparecer. A gente vai buscar.</b><span>Caçamos no Instagram os leads do seu nicho e da sua cidade e entregamos a lista pronta, com WhatsApp, toda semana. Você não aprende ferramenta nenhuma: a gente faz. Opcional: automação que responde comentários e manda o link no Direct na hora.</span><em>Quero receber leads <u>→</u></em></a>
-<a class="svc" style="--i:10" href="https://wa.me/5521984735134?text=Ol%C3%A1%21%20Vim%20pelo%20link%20da%20Pr%C3%B3xima%20IA%20e%20quero%20saber%20mais%20sobre%20Ferramentas%20sob%20medida." target="_blank" rel="noopener"><i>10</i><small class="nm">Ferramentas sob medida</small><b>Cinco pessoas fazendo o que uma ferramenta resolve?</b><span>Construímos a ferramenta feita para o seu setor e a sua operação. O trabalho que pedia uma equipe passa a pedir bem menos gente.</span><em>Quero minha ferramenta <u>→</u></em></a>
+<a class="svc" style="--i:10" href="https://wa.me/5521984735134?text=Ol%C3%A1%21%20Vim%20pelo%20link%20da%20Pr%C3%B3xima%20IA%20e%20quero%20saber%20mais%20sobre%20Ferramentas%20sob%20medida." target="_blank" rel="noopener"><i>10</i><small class="nm">Ferramentas sob medida</small><b>Cinco pessoas fazendo o que uma ferramenta resolve?</b><span>Construímos a ferramenta feita para o seu setor e a sua operação, para o trabalho de 5 pessoas caber em 1.<div class="calc"><div><small>5 funcionários por ano</small><strong>R$ 174.325</strong></div><div><small>1 funcionário por ano</small><strong>R$ 34.865</strong></div><div class="sv"><small>Diferença por ano</small><strong>R$ 139.460</strong></div></div><div class="fn">Conta com salário mínimo de R$ 1.621 (Decreto 12.797/2025, vigente em 2026), 13º, férias + 1/3, FGTS 8%, INSS patronal 20% e estimativa de R$ 600/mês de vale-refeição e alimentação. Regime CLT, sem Simples. Quem paga mais que o piso tem custo maior. Não inclui o investimento na ferramenta.</div></span><em>Quero minha ferramenta <u>→</u></em></a>
 </div>
 <p class="lgpd">LGPD: esta página não coleta dados, não usa cookies nem rastreadores. Ao tocar em um botão, o WhatsApp abre com uma mensagem pronta e só você decide enviar.</p>
 </section>
