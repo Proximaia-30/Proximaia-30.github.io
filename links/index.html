@@ -17,102 +17,100 @@
 :root{--navy:#030a1c;--blue:#2f6bff;--cyan:#22d3ee;--purple:#8b5cf6;--txt:#f3f6ff;--mut:#a9b6d6}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 html{scroll-behavior:smooth}
-body{min-height:100svh;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Inter","Segoe UI",Roboto,sans-serif;color:var(--txt);background:var(--navy);-webkit-font-smoothing:antialiased}
-.bg{position:fixed;inset:0;z-index:-1;background:var(--navy) url(bg.webp) center/cover no-repeat}
-.bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(3,10,28,.35),rgba(3,10,28,.7))}
-main{width:100%;max-width:460px;margin:0 auto;padding:max(28px,env(safe-area-inset-top)) 18px 32px}
-.card{background:rgba(10,20,50,.42);border:1px solid rgba(160,190,255,.22);border-radius:28px;padding:28px 20px 22px;backdrop-filter:blur(22px) saturate(140%);-webkit-backdrop-filter:blur(22px) saturate(140%);box-shadow:0 20px 60px rgba(0,0,0,.45)}
-.logo{display:block;width:min(62vw,230px);height:auto;aspect-ratio:1;margin:0 auto 14px;border-radius:50%}
-h1{font-size:1.45rem;font-weight:700;letter-spacing:-.02em;text-align:center;line-height:1.2}
-.sub{margin:8px auto 22px;text-align:center;color:var(--mut);font-size:.98rem;line-height:1.45;max-width:30ch}
+body{min-height:100svh;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Inter","Segoe UI",Roboto,sans-serif;color:var(--txt);background:var(--navy);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+.bg{position:fixed;inset:0;z-index:-3;background:var(--navy) url(bg.webp) center/cover no-repeat;opacity:.75}
+.bg::after{content:"";position:absolute;inset:0;background:radial-gradient(120% 80% at 50% 0%,rgba(3,10,28,.2),rgba(3,10,28,.85))}
+.orb{position:fixed;z-index:-2;border-radius:50%;filter:blur(70px);opacity:.5;pointer-events:none;animation:float 14s ease-in-out infinite}
+.o1{width:320px;height:320px;background:var(--blue);top:-80px;left:-100px}
+.o2{width:300px;height:300px;background:var(--purple);top:38%;right:-140px;animation-delay:-5s}
+.o3{width:260px;height:260px;background:var(--cyan);bottom:-100px;left:-60px;opacity:.3;animation-delay:-9s}
+@keyframes float{50%{transform:translate3d(30px,-40px,0) scale(1.12)}}
+.grid{position:fixed;left:-50%;right:-50%;bottom:0;height:55vh;z-index:-2;background-image:linear-gradient(rgba(80,140,255,.22) 1px,transparent 1px),linear-gradient(90deg,rgba(80,140,255,.22) 1px,transparent 1px);background-size:48px 48px;transform:perspective(420px) rotateX(62deg);transform-origin:50% 100%;-webkit-mask-image:linear-gradient(0deg,#000,transparent 85%);mask-image:linear-gradient(0deg,#000,transparent 85%);animation:gm 6s linear infinite;opacity:.55}
+@keyframes gm{to{background-position:0 48px}}
+#fx{position:fixed;inset:0;z-index:-1;width:100%;height:100%;pointer-events:none}
+main{width:100%;max-width:480px;margin:0 auto;padding:max(26px,env(safe-area-inset-top)) 16px 36px}
+.card{position:relative;background:linear-gradient(160deg,rgba(18,34,80,.5),rgba(8,14,38,.5));border-radius:30px;padding:30px 18px 24px;backdrop-filter:blur(24px) saturate(150%);-webkit-backdrop-filter:blur(24px) saturate(150%);box-shadow:0 30px 80px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.12)}
+.card::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;background:linear-gradient(135deg,rgba(34,211,238,.7),rgba(47,107,255,.15) 40%,rgba(139,92,246,.7));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+.logo-wrap{position:relative;width:min(58vw,224px);aspect-ratio:1;margin:0 auto 18px}
+.logo-wrap::before{content:"";position:absolute;inset:-14px;border-radius:50%;background:conic-gradient(from 0deg,transparent,var(--cyan),var(--blue),var(--purple),transparent 70%);filter:blur(14px);opacity:.75;animation:spin 7s linear infinite}
+.logo-wrap::after{content:"";position:absolute;inset:-8px;border-radius:50%;border:1px solid rgba(120,180,255,.35)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.logo{position:relative;display:block;width:100%;height:100%;border-radius:50%;z-index:1}
+.tag{display:block;width:max-content;margin:0 auto 10px;font-size:.7rem;letter-spacing:.22em;text-transform:uppercase;color:var(--cyan);padding:6px 12px;border:1px solid rgba(34,211,238,.35);border-radius:99px;background:rgba(34,211,238,.07)}
+h1{font-size:1.7rem;font-weight:800;letter-spacing:-.03em;text-align:center;line-height:1.15;background:linear-gradient(90deg,#fff,#b8d0ff 50%,#c9b6ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{margin:10px auto 24px;text-align:center;color:var(--mut);font-size:.98rem;line-height:1.5;max-width:30ch}
 .btns{display:grid;gap:12px}
-.btn{display:flex;align-items:center;gap:14px;min-height:58px;padding:0 18px;border-radius:16px;text-decoration:none;color:var(--txt);font-weight:600;font-size:1.02rem;border:1px solid rgba(160,190,255,.25);background:rgba(255,255,255,.07);cursor:pointer;font-family:inherit;width:100%;text-align:left;transition:transform .15s,background .2s}
+.btn{position:relative;overflow:hidden;display:flex;align-items:center;gap:14px;min-height:62px;padding:0 18px;border-radius:18px;text-decoration:none;color:var(--txt);font-weight:650;font-size:1.02rem;border:1px solid rgba(160,190,255,.28);background:rgba(255,255,255,.06);width:100%;transition:transform .2s,box-shadow .3s,border-color .3s}
 .btn:active{transform:scale(.98)}
-.btn:hover{background:rgba(255,255,255,.12)}
-.btn svg{width:24px;height:24px;flex:none}
+.btn:hover{border-color:rgba(34,211,238,.7);box-shadow:0 0 28px rgba(34,211,238,.25)}
+.btn svg{width:26px;height:26px;flex:none}
 .btn small{display:block;font-weight:400;color:var(--mut);font-size:.8rem;margin-top:2px}
-.btn.main{background:linear-gradient(135deg,var(--blue),var(--purple));border-color:transparent}
-.btn.main small{color:rgba(255,255,255,.85)}
-details.cat{border-radius:16px;border:1px solid rgba(160,190,255,.25);background:rgba(255,255,255,.07);overflow:hidden}
-details.cat summary{list-style:none;display:flex;align-items:center;gap:14px;min-height:58px;padding:0 18px;font-weight:600;font-size:1.02rem;cursor:pointer}
-details.cat summary::-webkit-details-marker{display:none}
-details.cat summary svg{width:24px;height:24px;flex:none}
-details.cat summary .chev{margin-left:auto;width:18px;height:18px;transition:transform .2s}
-details.cat[open] .chev{transform:rotate(180deg)}
-.svc{padding:2px 18px 16px;display:grid;gap:10px}
-.svc a{display:block;text-decoration:none;color:var(--txt);padding:13px 14px;border-radius:12px;background:rgba(3,10,28,.45);border:1px solid rgba(160,190,255,.15)}
-.svc b{display:block;font-size:.98rem}
-.svc span{display:block;color:var(--mut);font-size:.85rem;margin-top:3px;line-height:1.4}
-.svc em{font-style:normal;color:var(--cyan);font-size:.8rem;display:inline-block;margin-top:6px}
-form{margin-top:14px;padding:18px;border-radius:18px;background:rgba(3,10,28,.5);border:1px solid rgba(160,190,255,.2);display:grid;gap:12px}
-form h2{font-size:1.1rem;letter-spacing:-.01em}
-form p.h{color:var(--mut);font-size:.88rem;line-height:1.4;margin-top:-6px}
-label{font-size:.82rem;color:var(--mut);display:grid;gap:6px}
-input,select{width:100%;height:50px;border-radius:12px;border:1px solid rgba(160,190,255,.3);background:rgba(255,255,255,.08);color:var(--txt);padding:0 14px;font-size:16px;font-family:inherit;outline:none}
-select option{color:#111}
-input:focus,select:focus{border-color:var(--cyan);box-shadow:0 0 0 3px rgba(34,211,238,.2)}
-.send{justify-content:center;text-align:center}
-.lgpd{font-size:.75rem;color:var(--mut);line-height:1.45}
+.btn.main{background:linear-gradient(120deg,var(--blue),var(--purple));border-color:transparent;box-shadow:0 10px 34px rgba(79,70,229,.45)}
+.btn.main small{color:rgba(255,255,255,.88)}
+.btn.main::after{content:"";position:absolute;top:0;bottom:0;width:60px;left:-80px;background:linear-gradient(100deg,transparent,rgba(255,255,255,.35),transparent);transform:skewX(-20deg);animation:shine 4.5s ease-in-out infinite}
+.btn.main.b2::after{animation-delay:1.2s}
+@keyframes shine{0%{left:-80px}35%,100%{left:120%}}
+.btn .arr{margin-left:auto;width:18px;height:18px;opacity:.7}
+h2{margin:30px 0 4px;font-size:1.2rem;letter-spacing:-.02em;text-align:center}
+.lead{text-align:center;color:var(--mut);font-size:.88rem;margin-bottom:16px}
+.svcs{display:grid;gap:10px}
+.svc{position:relative;display:block;text-decoration:none;color:var(--txt);padding:16px 16px 14px 52px;border-radius:18px;background:rgba(3,10,28,.5);border:1px solid rgba(160,190,255,.18);overflow:hidden;transition:transform .2s,border-color .3s,box-shadow .3s;opacity:0;transform:translateY(14px);animation:up .6s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:calc(var(--i)*70ms + 300ms)}
+@keyframes up{to{opacity:1;transform:none}}
+.svc:hover{border-color:rgba(139,92,246,.7);box-shadow:0 0 26px rgba(139,92,246,.25)}
+.svc:active{transform:scale(.985)}
+.svc i{position:absolute;left:16px;top:16px;font-style:normal;font-size:.8rem;font-weight:700;color:var(--cyan);letter-spacing:.06em}
+.svc::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:linear-gradient(180deg,var(--cyan),var(--purple))}
+.svc b{display:block;font-size:1rem;letter-spacing:-.01em}
+.svc span{display:block;color:var(--mut);font-size:.85rem;margin-top:4px;line-height:1.45}
+.svc em{font-style:normal;color:var(--cyan);font-size:.8rem;display:inline-block;margin-top:8px;font-weight:600}
+.svc u{text-decoration:none;display:inline-block;transition:transform .2s}
+.svc:hover u{transform:translateX(4px)}
+.lgpd{margin-top:22px;font-size:.74rem;color:var(--mut);line-height:1.5;text-align:center}
 footer{text-align:center;margin-top:20px;font-size:.82rem;color:var(--mut)}
 footer a{color:var(--txt);text-decoration:none;font-weight:600}
-.hide{display:none}
-@media(min-width:900px){main{padding-top:56px}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+.rv{opacity:0;transform:translateY(12px);animation:up .7s cubic-bezier(.2,.8,.2,1) forwards}
+@media(min-width:900px){main{padding-top:48px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.svc,.rv{opacity:1;transform:none}.grid{animation:none}#fx{display:none}}
 </style>
 </head>
 <body>
-<div class="bg" aria-hidden="true"></div>
+<div class="bg" aria-hidden="true"></div><div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div><div class="grid" aria-hidden="true"></div><canvas id="fx" aria-hidden="true"></canvas>
 <main>
 <section class="card">
-<img class="logo" src="logo.webp" width="640" height="640" alt="Próxima IA, soluções inteligentes com IA" fetchpriority="high">
-<h1>Próxima IA</h1>
-<p class="sub">Sites e landing pages, vídeos com IA, automação e Link Bio Pró.</p>
-<nav class="btns" aria-label="Links">
-<a class="btn main" id="wa" href="https://wa.me/5521984735134?text=Ol%C3%A1%2C%20vim%20pelo%20link%20da%20Pr%C3%B3xima%20IA%20e%20quero%20saber%20mais." target="_blank" rel="noopener">
-<svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M17.5 14.4c-.3-.15-1.75-.86-2.02-.96-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.48-1.76-1.66-2.06-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.6-.91-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.7.63.71.23 1.36.2 1.87.12.57-.08 1.75-.72 2-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35zM12.05 21.8h-.01a9.9 9.9 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.9-9.88 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.89 9.88zM20.5 3.5A11.8 11.8 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.69 1.45h.01c6.55 0 11.89-5.34 11.89-11.89 0-3.18-1.24-6.16-3.45-8.41z"/></svg>
-<span>Chamar no WhatsApp<small>Mensagem já pronta</small></span></a>
-<a class="btn" href="https://www.instagram.com/proxima__ia/" target="_blank" rel="noopener">
-<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="#fff"/></svg>
-<span>Instagram<small>@proxima__ia</small></span></a>
-<details class="cat" id="catalogo">
-<summary><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Catálogo de serviços<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
-<div class="svc">
-<a href="https://wa.me/5521984735134?text=Ol%C3%A1%2C%20vim%20pelo%20link%20da%20Pr%C3%B3xima%20IA%20e%20quero%20saber%20mais%20sobre%20Sites%20e%20landing%20pages." target="_blank" rel="noopener"><b>Sites e landing pages</b><span>Páginas com a identidade da sua marca, feitas para o celular e com botão direto para o WhatsApp.</span><em>Pedir no WhatsApp</em></a>
-<a href="https://wa.me/5521984735134?text=Ol%C3%A1%2C%20vim%20pelo%20link%20da%20Pr%C3%B3xima%20IA%20e%20quero%20saber%20mais%20sobre%20V%C3%ADdeos%20com%20IA." target="_blank" rel="noopener"><b>Vídeos com IA</b><span>Vídeos curtos para divulgar seu negócio nas redes.</span><em>Pedir no WhatsApp</em></a>
-<a href="https://wa.me/5521984735134?text=Ol%C3%A1%2C%20vim%20pelo%20link%20da%20Pr%C3%B3xima%20IA%20e%20quero%20saber%20mais%20sobre%20Automa%C3%A7%C3%A3o%20e%20atendimento%20com%20IA." target="_blank" rel="noopener"><b>Automação e atendimento com IA</b><span>Agentes de IA no WhatsApp e processos automatizados para o seu dia a dia.</span><em>Pedir no WhatsApp</em></a>
-<a href="https://wa.me/5521984735134?text=Ol%C3%A1%2C%20vim%20pelo%20link%20da%20Pr%C3%B3xima%20IA%20e%20quero%20saber%20mais%20sobre%20o%20Link%20Bio%20Pr%C3%B3." target="_blank" rel="noopener"><b>Link Bio Pró</b><span>Sua página de links profissional, com WhatsApp, formulário e a cara da sua marca. Esta página é um exemplo.</span><em>Pedir no WhatsApp</em></a>
-</div>
-</details>
-<a class="btn" href="#contato" id="goform">
-<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H8l-4 4z"/><path d="M8 9h8M8 12h5"/></svg>
-<span>Pedir contato<small>Preencha e abra no WhatsApp</small></span></a>
+<div class="logo-wrap rv"><img class="logo" src="logo.webp" width="640" height="640" alt="Próxima IA, soluções inteligentes com IA" fetchpriority="high"></div>
+<span class="tag rv" style="animation-delay:.1s">Sites · IA · Automação</span>
+<h1 class="rv" style="animation-delay:.15s">Próxima IA</h1>
+<p class="sub rv" style="animation-delay:.2s">Sites, vídeos com IA, automação e captação de leads para o seu negócio.</p>
+<nav class="btns rv" style="animation-delay:.28s" aria-label="Links">
+<a class="btn main" href="https://wa.me/5521984735134?text=Ol%C3%A1%2C%20vim%20pelo%20link%20da%20Pr%C3%B3xima%20IA%20e%20quero%20saber%20mais." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.15-1.75-.86-2.02-.96-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.48-1.76-1.66-2.06-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.6-.91-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.7.63.71.23 1.36.2 1.87.12.57-.08 1.75-.72 2-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35zM12.05 21.8h-.01a9.9 9.9 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.9-9.88 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.89 9.88zM20.5 3.5A11.8 11.8 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.69 1.45h.01c6.55 0 11.89-5.34 11.89-11.89 0-3.18-1.24-6.16-3.45-8.41z"/></svg><span>WhatsApp 1<small>(21) 98473-5134 · mensagem pronta</small></span></a>
+<a class="btn main b2" href="https://wa.me/5521984815062?text=Ol%C3%A1%2C%20vim%20pelo%20link%20da%20Pr%C3%B3xima%20IA%20e%20quero%20saber%20mais." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.15-1.75-.86-2.02-.96-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.48-1.76-1.66-2.06-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.6-.91-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.7.63.71.23 1.36.2 1.87.12.57-.08 1.75-.72 2-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35zM12.05 21.8h-.01a9.9 9.9 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.9-9.88 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.89 9.88zM20.5 3.5A11.8 11.8 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.69 1.45h.01c6.55 0 11.89-5.34 11.89-11.89 0-3.18-1.24-6.16-3.45-8.41z"/></svg><span>WhatsApp 2<small>(21) 98481-5062 · mensagem pronta</small></span></a>
+<a class="btn" href="https://www.instagram.com/proxima__ia/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg><span>Instagram<small>@proxima__ia</small></span></a>
+<a class="btn" href="#catalogo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span>Catálogo de serviços<small>Veja tudo o que fazemos</small></span><svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></a>
 </nav>
-
-<form id="contato" novalidate>
-<h2>Fale com a gente</h2>
-<p class="h">Preencha e o WhatsApp abre com a mensagem pronta. Você revisa e envia.</p>
-<label>Seu nome<input id="nome" name="nome" autocomplete="name" placeholder="Como podemos te chamar?" required></label>
-<label>Seu WhatsApp (opcional)<input id="fone" name="fone" type="tel" inputmode="tel" autocomplete="tel" placeholder="(21) 90000-0000"></label>
-<label>Interesse<select id="srv" name="srv">
-<option>Sites e landing pages</option><option>Vídeos com IA</option><option>Automação e atendimento com IA</option><option>Link Bio Pró</option><option>Ainda não sei</option></select></label>
-<button class="btn main send" type="submit"><span>Abrir no WhatsApp</span></button>
-<p class="lgpd">LGPD: os dados que você digita aqui não são guardados nem enviados a nenhum servidor. Eles só montam a mensagem que você mesmo envia pelo WhatsApp. Esta página não usa cookies nem rastreadores.</p>
-</form>
+<h2 id="catalogo">Catálogo de serviços</h2>
+<p class="lead">Toque no serviço e a conversa abre no WhatsApp.</p>
+<div class="svcs">
+<a class="svc" style="--i:1" href="https://wa.me/5521984735134?text=Ol%C3%A1%2C%20vim%20pelo%20link%20da%20Pr%C3%B3xima%20IA%20e%20quero%20saber%20mais%20sobre%20Sites%20estrat%C3%A9gicos." target="_blank" rel="noopener"><i>01</i><b>Sites estratégicos</b><span>Sites pensados para o seu negócio, com a identidade da sua marca e prontos para o celular.</span><em>Pedir no WhatsApp <u>→</u></em></a>
+<a class="svc" style="--i:2" href="https://wa.me/5521984735134?text=Ol%C3%A1%2C%20vim%20pelo%20link%20da%20Pr%C3%B3xima%20IA%20e%20quero%20saber%20mais%20sobre%20Landing%20pages." target="_blank" rel="noopener"><i>02</i><b>Landing pages</b><span>Páginas focadas em levar o visitante a falar com você no WhatsApp.</span><em>Pedir no WhatsApp <u>→</u></em></a>
+<a class="svc" style="--i:3" href="https://wa.me/5521984735134?text=Ol%C3%A1%2C%20vim%20pelo%20link%20da%20Pr%C3%B3xima%20IA%20e%20quero%20saber%20mais%20sobre%20E-commerces." target="_blank" rel="noopener"><i>03</i><b>E-commerces</b><span>Loja virtual para vender seus produtos online.</span><em>Pedir no WhatsApp <u>→</u></em></a>
+<a class="svc" style="--i:4" href="https://wa.me/5521984735134?text=Ol%C3%A1%2C%20vim%20pelo%20link%20da%20Pr%C3%B3xima%20IA%20e%20quero%20saber%20mais%20sobre%20Posicionamento%20digital." target="_blank" rel="noopener"><i>04</i><b>Posicionamento digital</b><span>Presença organizada no Instagram, no Google e nos seus links.</span><em>Pedir no WhatsApp <u>→</u></em></a>
+<a class="svc" style="--i:5" href="https://wa.me/5521984735134?text=Ol%C3%A1%2C%20vim%20pelo%20link%20da%20Pr%C3%B3xima%20IA%20e%20quero%20saber%20mais%20sobre%20Tr%C3%A1fego%20pago." target="_blank" rel="noopener"><i>05</i><b>Tráfego pago</b><span>Anúncios para levar mais gente até o seu WhatsApp, site ou loja.</span><em>Pedir no WhatsApp <u>→</u></em></a>
+<a class="svc" style="--i:6" href="https://wa.me/5521984735134?text=Ol%C3%A1%2C%20vim%20pelo%20link%20da%20Pr%C3%B3xima%20IA%20e%20quero%20saber%20mais%20sobre%20Automa%C3%A7%C3%A3o%20e%20IA." target="_blank" rel="noopener"><i>06</i><b>Automação e IA</b><span>Atendimento com IA no WhatsApp e processos automatizados.</span><em>Pedir no WhatsApp <u>→</u></em></a>
+<a class="svc" style="--i:7" href="https://wa.me/5521984735134?text=Ol%C3%A1%2C%20vim%20pelo%20link%20da%20Pr%C3%B3xima%20IA%20e%20quero%20saber%20mais%20sobre%20V%C3%ADdeos%20com%20IA." target="_blank" rel="noopener"><i>07</i><b>Vídeos com IA</b><span>Vídeos curtos para divulgar seu negócio nas redes.</span><em>Pedir no WhatsApp <u>→</u></em></a>
+<a class="svc" style="--i:8" href="https://wa.me/5521984735134?text=Ol%C3%A1%2C%20vim%20pelo%20link%20da%20Pr%C3%B3xima%20IA%20e%20quero%20saber%20mais%20sobre%20o%20Link%20Bio%20Pr%C3%B3." target="_blank" rel="noopener"><i>08</i><b>Link Bio Pró</b><span>Sua página de links profissional, com WhatsApp e a cara da sua marca. Esta página é um exemplo.</span><em>Pedir no WhatsApp <u>→</u></em></a>
+<a class="svc" style="--i:9" href="https://wa.me/5521984735134?text=Ol%C3%A1%2C%20vim%20pelo%20link%20da%20Pr%C3%B3xima%20IA%20e%20quero%20saber%20mais%20sobre%20a%20Pr%C3%B3xima%20Capta%C3%A7%C3%A3o." target="_blank" rel="noopener"><i>09</i><b>Próxima Captação</b><span>Prospecção e lista de leads qualificados do nicho do seu negócio, com Instagram e WhatsApp.</span><em>Pedir no WhatsApp <u>→</u></em></a>
+</div>
+<p class="lgpd">LGPD: esta página não coleta dados, não usa cookies nem rastreadores. Ao tocar em um botão, o WhatsApp abre com uma mensagem pronta e só você decide enviar.</p>
 </section>
 <footer>Feito por <a href="https://www.instagram.com/proxima__ia/" target="_blank" rel="noopener">Próxima IA</a></footer>
 </main>
 <script>
 (function(){
-var N="5521984735134";
-document.getElementById("goform").addEventListener("click",function(e){e.preventDefault();var f=document.getElementById("contato");f.scrollIntoView({behavior:"smooth",block:"center"});setTimeout(function(){document.getElementById("nome").focus({preventScroll:true})},450)});
-document.getElementById("contato").addEventListener("submit",function(e){
-e.preventDefault();
-var nome=document.getElementById("nome").value.trim(),fone=document.getElementById("fone").value.trim(),srv=document.getElementById("srv").value;
-if(!nome){document.getElementById("nome").focus();return}
-var m="Olá, me chamo "+nome+". Vim pelo link da Próxima IA e tenho interesse em: "+srv+".";
-if(fone)m+=" Meu WhatsApp: "+fone+".";
-window.open("https://wa.me/"+N+"?text="+encodeURIComponent(m),"_blank","noopener");
-});
+var c=document.getElementById("fx");if(!c||matchMedia("(prefers-reduced-motion:reduce)").matches)return;
+var x=c.getContext("2d"),w,h,p=[],d=Math.min(devicePixelRatio||1,2);
+function rs(){w=c.width=innerWidth*d;h=c.height=innerHeight*d;p=[];var n=innerWidth<600?38:70;for(var i=0;i<n;i++)p.push({x:Math.random()*w,y:Math.random()*h,r:(Math.random()*1.4+.4)*d,vx:(Math.random()-.5)*.25*d,vy:(-Math.random()*.35-.08)*d,a:Math.random()*.6+.2})}
+rs();addEventListener("resize",rs);
+(function f(){x.clearRect(0,0,w,h);for(var i=0;i<p.length;i++){var q=p[i];q.x+=q.vx;q.y+=q.vy;if(q.y<-5){q.y=h+5;q.x=Math.random()*w}x.beginPath();x.fillStyle="rgba(120,190,255,"+q.a+")";x.arc(q.x,q.y,q.r,0,6.283);x.fill()}requestAnimationFrame(f)})();
 })();
 </script>
 </body>
