@@ -48,9 +48,12 @@ a{color:inherit;text-decoration:none}
   rgba(3,10,28,.82) 55%,rgba(3,10,28,.9) 75%,rgba(3,10,28,.95) 100%)}
 /* glow via radial-gradient: cheap to animate, no blur re-render on mobile */
 .orb{position:fixed;z-index:-2;border-radius:50%;pointer-events:none;opacity:.5;will-change:transform}
-.o1{width:340px;height:340px;background:radial-gradient(circle,rgba(47,107,255,.5) 0%,rgba(47,107,255,.18) 42%,transparent 70%);top:-110px;left:-120px}
-.o2{width:300px;height:300px;background:radial-gradient(circle,rgba(139,92,246,.42) 0%,rgba(139,92,246,.15) 42%,transparent 70%);top:32%;right:-150px;opacity:.4}
-.o3{width:260px;height:260px;background:radial-gradient(circle,rgba(34,211,238,.32) 0%,rgba(34,211,238,.1) 42%,transparent 70%);bottom:6%;left:-90px;opacity:.28}
+.o1{width:340px;height:340px;background:radial-gradient(circle,rgba(47,107,255,.5) 0%,rgba(47,107,255,.18) 42%,transparent 70%);top:-110px;left:-120px;animation:drift1 16s ease-in-out infinite alternate}
+.o2{width:300px;height:300px;background:radial-gradient(circle,rgba(139,92,246,.42) 0%,rgba(139,92,246,.15) 42%,transparent 70%);top:32%;right:-150px;opacity:.4;animation:drift2 21s ease-in-out infinite alternate}
+.o3{width:260px;height:260px;background:radial-gradient(circle,rgba(34,211,238,.32) 0%,rgba(34,211,238,.1) 42%,transparent 70%);bottom:6%;left:-90px;opacity:.28;animation:drift3 24s ease-in-out infinite alternate}
+@keyframes drift1{to{transform:translate(70px,46px)}}
+@keyframes drift2{to{transform:translate(-56px,64px)}}
+@keyframes drift3{to{transform:translate(60px,-40px)}}
 
 /* ---------- header ---------- */
 header{
@@ -90,7 +93,8 @@ h1{
   font-size:clamp(38px,5.6vw,64px);line-height:1.04;letter-spacing:-.03em;font-weight:800;
   max-width:14ch;
 }
-h1 .grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+h1 .grad{background:var(--grad);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shimmer 9s ease-in-out infinite}
+@keyframes shimmer{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
 .hero p.lead{margin:22px 0 30px;font-size:clamp(16px,1.6vw,19px);color:var(--mut);max-width:46ch}
 .cta-row{display:flex;gap:14px;flex-wrap:wrap}
 .cta-row .btn-p{padding:15px 26px;font-size:16px}
@@ -229,6 +233,17 @@ h2{font-size:clamp(28px,3.6vw,42px);letter-spacing:-.025em;line-height:1.12;font
 .card h3{font-size:18.5px;letter-spacing:-.01em;margin-bottom:8px}
 .card p{font-size:14px;color:var(--mut)}
 .card.hero-card{grid-column:span 2;background:linear-gradient(120deg,rgba(47,107,255,.16),rgba(139,92,246,.12) 60%,rgba(34,211,238,.08));border-color:rgba(47,107,255,.35)}
+
+/* reactive cards: glow follows the cursor (hover devices only) */
+.card,.demo{position:relative;overflow:hidden}
+.card::after,.demo::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .35s ease;
+  background:radial-gradient(230px circle at var(--mx,50%) var(--my,50%),rgba(80,130,255,.16),transparent 62%)}
+@media (hover:hover) and (pointer:fine){
+  .card:hover::after,.demo:hover::after{opacity:1}
+  .btn-p{transition:transform .3s var(--ease-out),box-shadow .3s ease}
+}
+/* scroll choreography: cards arrive scattered and organize as you scroll (JS-driven; visible by default) */
+.sc{will-change:transform}
 .card.hero-card h3{font-size:22px}
 @media (hover:hover) and (pointer:fine){
   .card:hover{transform:translateY(-5px);border-color:rgba(34,211,238,.4);box-shadow:0 24px 50px -20px rgba(2,6,20,.8)}
@@ -310,8 +325,9 @@ body.ready .hero .lead{animation:up .7s var(--ease-out) .28s both}
 body.ready .hero .cta-row{animation:up .7s var(--ease-out) .38s both}
 body.ready .hero .proof{animation:up .7s var(--ease-out) .46s both}
 body.ready .stage .phone{animation:phonein .9s var(--ease-out) .3s both,float 7s ease-in-out 1.3s infinite}
-body.ready .chip1{animation:pop .6s var(--ease-out) .9s both}
-body.ready .chip2{animation:pop .6s var(--ease-out) 1.05s both}
+body.ready .chip1{animation:pop .6s var(--ease-out) .9s both,chipfloat 5.5s ease-in-out 1.7s infinite}
+body.ready .chip2{animation:pop .6s var(--ease-out) 1.05s both,chipfloat 6.5s ease-in-out 2.3s infinite}
+@keyframes chipfloat{50%{transform:translateY(-9px)}}
 @keyframes up{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
 @keyframes pop{from{opacity:0;transform:scale(.92) translateY(10px)}to{opacity:1;transform:none}}
 @keyframes phonein{from{opacity:0;transform:translateY(40px) scale(.96)}to{opacity:1;transform:none}}
@@ -479,32 +495,32 @@ body.ready .chip2{animation:pop .6s var(--ease-out) 1.05s both}
       <div class="rv"><div class="kicker">Serviços</div>
       <h2>Tudo o que sua empresa precisa para crescer com IA</h2></div>
       <div class="grid">
-        <div class="card hero-card rv" style="--d:0ms">
+        <div class="card hero-card sc">
           <span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#7fb0ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18M8 21h8"/></svg></span>
           <h3>Sites e landing pages</h3>
           <p>Nosso carro-chefe. Páginas com visual de premiação, fotos realistas do seu produto em movimento e botões diretos para o seu WhatsApp. Feitas para transformar visita em conversa.</p>
         </div>
-        <div class="card rv" style="--d:60ms">
+        <div class="card sc">
           <span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#7fb0ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-8 8H4l2-3a8 8 0 1 1 15-5Z"/><path d="M9 11h.01M13 11h.01M17 11h.01"/></svg></span>
           <h3>Agentes de IA no WhatsApp</h3>
           <p>Atendimento imediato, 24 horas por dia, respondendo com a linguagem da sua empresa e qualificando cada cliente.</p>
         </div>
-        <div class="card rv" style="--d:90ms">
+        <div class="card sc">
           <span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#7fb0ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="5" rx="2"/><rect x="13" y="10" width="8" height="11" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/></svg></span>
           <h3>Sistemas e dashboards</h3>
           <p>Painéis internos, CRM, controle de pedidos e estoque: sua operação organizada em um lugar só.</p>
         </div>
-        <div class="card rv" style="--d:120ms">
+        <div class="card sc">
           <span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#7fb0ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h7l-1 8 11-13h-8l1-7Z"/></svg></span>
           <h3>Automação de processos</h3>
           <p>Tarefas repetitivas rodando sozinhas: follow-up, agendamento, planilhas e avisos, tudo no automático.</p>
         </div>
-        <div class="card rv" style="--d:150ms">
+        <div class="card sc">
           <span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#7fb0ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m10 8.5 5 3.5-5 3.5v-7Z"/></svg></span>
           <h3>Máquina de Reels</h3>
           <p>Pacotes mensais de vídeos com IA: sua empresa postando todo dia no Instagram e no YouTube, sem gravar nada.</p>
         </div>
-        <div class="card rv" style="--d:180ms">
+        <div class="card sc">
           <span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#7fb0ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18 15 15 0 0 1 0-18Z"/></svg></span>
           <h3>Presença no Google</h3>
           <p>Anúncios, perfil da empresa e SEO para quem procura pelo que você vende te encontrar primeiro.</p>
@@ -607,18 +623,82 @@ body.ready .chip2{animation:pop .6s var(--ease-out) 1.05s both}
   /* failsafe: if IO never fires, reveal everything */
   setTimeout(function(){if(!ioFired){d.querySelectorAll('.rv,.rv-clip').forEach(function(el){el.classList.add('in')})}},1800);
 
-  /* scroll parallax: write transform directly on the element */
+  /* reactive motion layer (gestures + choreograph skills): direct transform writes, rAF-driven, nothing animates while idle */
+  var fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
+
+  /* hero: one rAF writer composes scroll parallax + pointer drift on the stage */
   if(!reduce){
-    /* parallax only on the hero stage: transforming the blurred glows every scroll frame re-rendered them and stuttered on phones */
-    var stage=d.querySelector('.stage'),tk=false;
-    addEventListener('scroll',function(){
-      if(tk)return;tk=true;
-      requestAnimationFrame(function(){
-        var y=scrollY;
-        if(y<innerHeight*1.2){stage.style.transform='translateY('+(-y*0.06)+'px)'}
-        tk=false;
+    var stage=d.querySelector('.stage'),hero=d.querySelector('.hero');
+    var px=0,py=0,tx=0,ty=0,hTick=false;
+    function heroFrame(){
+      hTick=false;
+      var y=scrollY,sy=y<innerHeight*1.2?-y*0.06:-innerHeight*1.2*0.06;
+      px+=(tx-px)*0.09;py+=(ty-py)*0.09;
+      stage.style.transform='translate('+(px*14).toFixed(2)+'px,'+(sy+py*10).toFixed(2)+'px) rotate('+(px*1.6).toFixed(3)+'deg)';
+      if(Math.abs(tx-px)>0.001||Math.abs(ty-py)>0.001){hTick=true;requestAnimationFrame(heroFrame)}
+    }
+    function heroTick(){if(!hTick){hTick=true;requestAnimationFrame(heroFrame)}}
+    addEventListener('scroll',heroTick,{passive:true});
+    if(fine&&hero){
+      hero.addEventListener('pointermove',function(e){
+        var r=hero.getBoundingClientRect();
+        tx=(e.clientX-r.left)/r.width*2-1;ty=(e.clientY-r.top)/r.height*2-1;
+        heroTick();
       });
-    },{passive:true});
+      hero.addEventListener('pointerleave',function(){tx=0;ty=0;heroTick()});
+    }
+  }
+
+  if(fine){
+    /* cursor-follow glow on cards: vars set on the element itself */
+    d.querySelectorAll('.card,.demo').forEach(function(c){
+      c.addEventListener('pointermove',function(e){
+        var r=c.getBoundingClientRect();
+        c.style.setProperty('--mx',(e.clientX-r.left)+'px');
+        c.style.setProperty('--my',(e.clientY-r.top)+'px');
+      });
+    });
+    /* magnetic primary buttons: 1:1 track while the pointer moves, CSS transition springs back on release */
+    if(!reduce){d.querySelectorAll('.btn-p').forEach(function(b){
+      b.addEventListener('pointermove',function(e){
+        var r=b.getBoundingClientRect();
+        var dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height/2);
+        b.style.transition='none';
+        b.style.transform='translate('+(dx*0.12).toFixed(1)+'px,'+(dy*0.18).toFixed(1)+'px)';
+      });
+      b.addEventListener('pointerleave',function(){b.style.transition='';b.style.transform=''});
+    })}
+  }
+
+  /* scroll choreography: service cards arrive scattered and organize while the section crosses the viewport,
+     then keep a slight differential flow so the motion carries into the next section */
+  var scs=Array.prototype.slice.call(d.querySelectorAll('.sc'));
+  var sec=d.getElementById('servicos');
+  if(scs.length&&sec&&!reduce){
+    var SC=[{x:-90,y:70,r:-8},{x:70,y:95,r:7},{x:-60,y:110,r:-6},{x:95,y:85,r:9},{x:-95,y:100,r:-9},{x:65,y:115,r:6}];
+    var scTick=false;
+    function scFrame(){
+      scTick=false;
+      var vh=innerHeight,sy=scrollY,secTop=sec.offsetTop;
+      scs.forEach(function(c,i){
+        var cfg=SC[i%SC.length];
+        var r=c.getBoundingClientRect();
+        var p=(vh*0.92-r.top)/(vh*0.5)-i*0.05;
+        p=p<0?0:p>1?1:p;
+        var e=1-Math.pow(1-p,3);
+        var drift=(sy-secTop)*(0.015+0.008*(i%3))*e;
+        if(drift>28)drift=28;if(drift<-28)drift=-28;
+        c.style.opacity=(0.25+0.75*e).toFixed(3);
+        c.style.transform='translate('+(cfg.x*(1-e)).toFixed(1)+'px,'+(cfg.y*(1-e)-drift).toFixed(1)+'px) rotate('+(cfg.r*(1-e)).toFixed(2)+'deg)';
+      });
+    }
+    function scTickFn(){if(!scTick){scTick=true;requestAnimationFrame(scFrame)}}
+    var scio=new IntersectionObserver(function(es){es.forEach(function(en){
+      if(en.isIntersecting){addEventListener('scroll',scTickFn,{passive:true});scTickFn()}
+      else{removeEventListener('scroll',scTickFn)}
+    })},{rootMargin:'140px 0px 140px 0px'});
+    scio.observe(sec);
+    scFrame();
   }
 
   /* chat loop */
