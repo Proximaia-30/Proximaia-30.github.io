@@ -13,7 +13,7 @@ main{max-width:480px;margin:0 auto;padding:max(28px,env(safe-area-inset-top)) 18
 @keyframes in{to{opacity:1;transform:none}}
 .hero{text-align:center;padding-top:6px}
 .logo{height:112px;width:auto;max-width:78vw;object-fit:contain;position:relative;filter:drop-shadow(0 10px 30px color-mix(in srgb,var(--c1) 45%,transparent))}
-.lw{position:relative;display:inline-block} .lw::after{content:'';position:absolute;inset:-8px;border-radius:50%;border:2px solid color-mix(in srgb,var(--c1) 60%,transparent);animation:ring 3.2s var(--ease) infinite;pointer-events:none}
+.lw{position:relative;display:inline-block} .lw::after{display:none;content:'';position:absolute;inset:-8px;border-radius:50%;border:2px solid color-mix(in srgb,var(--c1) 60%,transparent);animation:ring 3.2s var(--ease) infinite;pointer-events:none}
 @keyframes ring{0%{transform:scale(.92);opacity:.9}100%{transform:scale(1.18);opacity:0}}
 h1{font-size:26px;letter-spacing:-.02em;margin-top:16px}
 .tag{color:var(--mu);font-size:15px;margin-top:6px;line-height:1.4}
