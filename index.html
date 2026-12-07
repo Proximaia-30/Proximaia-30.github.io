@@ -30,13 +30,14 @@
   --grad:linear-gradient(100deg,var(--cyan),var(--blue) 55%,var(--purple));
 }
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;overflow-x:hidden;overscroll-behavior-x:none}
 body{
   font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Inter","Segoe UI",Roboto,sans-serif;
   color:var(--txt);background:var(--navy);
   -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
   overflow-x:hidden;line-height:1.5;
 }
+@supports (overflow:clip){html,body{overflow-x:clip}}
 img{display:block;max-width:100%}
 a{color:inherit;text-decoration:none}
 .wrap{width:min(1120px,100% - 40px);margin-inline:auto}
@@ -376,7 +377,7 @@ body.ready .chip2{animation:pop .6s var(--ease-out) 1.05s both,chipfloat 6.5s ea
   .hero{padding-top:110px;text-align:center;min-height:auto;padding-bottom:40px}
   .hero h1,.hero p.lead{margin-inline:auto}
   .cta-row{justify-content:center}
-  .journey{display:grid;grid-template-columns:minmax(0,42%) minmax(0,58%);gap:0 14px;width:min(1120px,100% - 28px)}
+  .journey{display:grid;grid-template-columns:minmax(0,42fr) minmax(0,58fr);gap:0 14px;width:min(1120px,100% - 28px)}
   .j-left{display:contents}
   .hero{grid-column:1/-1;grid-row:1}
   .j-steps{grid-column:2;grid-row:2;padding-bottom:8svh}
@@ -768,6 +769,7 @@ body.ready .chip2{animation:pop .6s var(--ease-out) 1.05s both,chipfloat 6.5s ea
   /* scroll choreography: service cards arrive scattered and organize while the section crosses the viewport,
      then keep a slight differential flow so the motion carries into the next section */
   var scs=Array.prototype.slice.call(d.querySelectorAll('.sc'));
+  var narrow=matchMedia('(max-width:700px)').matches;
   var sec=d.getElementById('servicos');
   if(scs.length&&sec&&!reduce){
     var SC=[{x:-90,y:70,r:-8},{x:70,y:95,r:7},{x:-60,y:110,r:-6},{x:95,y:85,r:9},{x:-95,y:100,r:-9},{x:65,y:115,r:6}];
@@ -776,7 +778,7 @@ body.ready .chip2{animation:pop .6s var(--ease-out) 1.05s both,chipfloat 6.5s ea
       scTick=false;
       var vh=innerHeight,sy=scrollY,secTop=sec.offsetTop;
       scs.forEach(function(c,i){
-        var cfg=SC[i%SC.length];
+        var cfg=narrow?{x:0,y:SC[i%SC.length].y,r:0}:SC[i%SC.length];
         var r=c.getBoundingClientRect();
         var p=(vh*0.92-r.top)/(vh*0.5)-i*0.05;
         p=p<0?0:p>1?1:p;
