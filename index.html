@@ -99,9 +99,6 @@ h1 .grad{background:var(--grad);background-size:220% 100%;-webkit-background-cli
 .cta-row{display:flex;gap:14px;flex-wrap:wrap}
 .cta-row .btn-p{padding:15px 26px;font-size:16px}
 .cta-row .btn-g{padding:15px 26px;font-size:16px}
-.proof{margin-top:34px;display:flex;gap:26px;flex-wrap:wrap}
-.proof div{font-size:13.5px;color:var(--mut)}
-.proof b{display:block;font-size:21px;color:var(--txt);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
 
 /* hero visual */
 .stage{position:relative;justify-self:center;width:min(420px,88%);perspective:1500px}
@@ -320,13 +317,12 @@ footer{border-top:1px solid rgba(140,165,220,.12);padding:44px 0 110px}
 .cookie .btn{padding:9px 16px;font-size:13.5px}
 
 /* entrance choreography */
-.hd,.hero .eyebrow,.hero h1,.hero .lead,.hero .cta-row,.hero .proof,.stage .pwrap,.chip{opacity:0}
+.hd,.hero .eyebrow,.hero h1,.hero .lead,.hero .cta-row,.stage .pwrap,.chip{opacity:0}
 body.ready .hd{animation:up .6s var(--ease-out) both}
 body.ready .hero .eyebrow{animation:up .6s var(--ease-out) .08s both}
 body.ready .hero h1{animation:up .7s var(--ease-out) .16s both}
 body.ready .hero .lead{animation:up .7s var(--ease-out) .28s both}
 body.ready .hero .cta-row{animation:up .7s var(--ease-out) .38s both}
-body.ready .hero .proof{animation:up .7s var(--ease-out) .46s both}
 body.ready .stage .pwrap{animation:phonein .9s var(--ease-out) .3s both,float 7s ease-in-out 1.3s infinite}
 body.ready .chip1{animation:pop .6s var(--ease-out) .9s both,chipfloat 5.5s ease-in-out 1.7s infinite}
 body.ready .chip2{animation:pop .6s var(--ease-out) 1.05s both,chipfloat 6.5s ease-in-out 2.3s infinite}
@@ -337,8 +333,8 @@ body.ready .chip2{animation:pop .6s var(--ease-out) 1.05s both,chipfloat 6.5s ea
 
 /* ---------- journey: scroll-driven phone ---------- */
 .journey{position:relative;width:min(1120px,100% - 40px);margin-inline:auto;display:grid;grid-template-columns:1.05fr .95fr;gap:32px}
-.j-stage{position:sticky;top:0;height:100svh;display:grid;place-items:center;align-self:start}
-.j-stage .stage{width:min(400px,88%)}
+.j-stage{position:sticky;top:0;height:100svh;display:grid;place-items:center;align-self:start;padding-top:76px;box-sizing:border-box}
+.j-stage .stage{width:min(400px,88%,calc((100svh - 150px) * .563))}
 .j-steps{padding-bottom:10svh}
 .j-step{min-height:85svh;display:flex;flex-direction:column;justify-content:center}
 .j-step h3{font-size:clamp(23px,2.6vw,31px);letter-spacing:-.02em;line-height:1.18;margin-bottom:12px;max-width:22ch}
@@ -379,16 +375,19 @@ body.ready .chip2{animation:pop .6s var(--ease-out) 1.05s both,chipfloat 6.5s ea
 @media (max-width:900px){
   .hero{padding-top:110px;text-align:center;min-height:auto;padding-bottom:40px}
   .hero h1,.hero p.lead{margin-inline:auto}
-  .cta-row,.proof{justify-content:center}
-  .journey{display:flex;flex-direction:column}
+  .cta-row{justify-content:center}
+  .journey{display:grid;grid-template-columns:minmax(0,42%) minmax(0,58%);gap:0 14px;width:min(1120px,100% - 28px)}
   .j-left{display:contents}
-  .hero{order:1}
-  .j-stage{order:2;position:sticky;top:0;z-index:9;height:52svh;padding-top:70px;box-sizing:border-box;background:linear-gradient(180deg,#050c1e 80%,rgba(5,12,30,0))}
-  .j-stage .stage{width:auto}
-  .j-stage .pwrap{height:32svh}
-  .j-stage .phone{height:100%;width:auto}
-  .j-steps{order:3}
-  .j-step{min-height:78svh}
+  .hero{grid-column:1/-1;grid-row:1}
+  .j-steps{grid-column:2;grid-row:2;padding-bottom:8svh}
+  .j-stage{grid-column:1;grid-row:2;position:sticky;top:84px;z-index:9;align-self:start;height:auto;padding-top:0;background:none}
+  .j-stage .stage{width:100%}
+  .j-stage .pwrap{width:100%;height:auto}
+  .j-step{min-height:72svh}
+  .j-step h3{font-size:19px;margin-bottom:9px}
+  .j-step p{font-size:13.5px}
+  .j-step .kicker{margin-bottom:9px}
+  .j-stage .chips{display:none}
   .scr{font-size:9.5px;padding:11px 9px;gap:7px}
   .scr .t{font-size:10.5px}
   .scr .big{font-size:15px}
@@ -413,7 +412,7 @@ body.ready .chip2{animation:pop .6s var(--ease-out) 1.05s both,chipfloat 6.5s ea
   .pwrap{animation:none}
   body.ready .stage .pwrap{animation:none;opacity:1}
   .bbl{opacity:1;transform:none}
-  .hd,.hero .eyebrow,.hero h1,.hero .lead,.hero .cta-row,.hero .proof,.chip{opacity:1}
+  .hd,.hero .eyebrow,.hero h1,.hero .lead,.hero .cta-row,.chip{opacity:1}
 }
 </style>
 </head>
@@ -450,11 +449,6 @@ body.ready .chip2{animation:pop .6s var(--ease-out) 1.05s both,chipfloat 6.5s ea
         </a>
         <a class="btn btn-g" href="#como">Ver como funciona</a>
       </div>
-      <div class="proof">
-        <div><b>24h</b>atendimento com IA, todo dia</div>
-        <div><b>100%</b>sob medida para sua marca</div>
-        <div><b>RJ</b>atendemos todo o Brasil</div>
-      </div>
     </div>
   </div>
   <div class="j-steps">
@@ -463,7 +457,7 @@ body.ready .chip2{animation:pop .6s var(--ease-out) 1.05s both,chipfloat 6.5s ea
       <p>A ferramenta feita para o seu setor e a sua operação: o trabalho de 5 funcionários cabendo em 1, com R$ 139.460 de economia por ano.</p></div>
       <div class="j-step rv"><div class="kicker">02 · Sites estratégicos</div>
       <h3>Quem te procura no Google e não te acha, compra do concorrente.</h3>
-      <p>Seu site no ar com a sua marca, rápido no celular e com um botão que leva o cliente direto para o seu WhatsApp.</p></div>
+      <p>Seu site no ar com a sua marca, rápido no celular e pronto para o cliente chamar você no WhatsApp.</p></div>
       <div class="j-step rv"><div class="kicker">03 · Landing pages</div>
       <h3>Muitos cliques e nenhuma conversa? O problema é a página.</h3>
       <p>Uma página com um só objetivo: fazer o visitante te chamar no WhatsApp. Sem distração, sem enrolação.</p></div>
@@ -493,16 +487,7 @@ body.ready .chip2{animation:pop .6s var(--ease-out) 1.05s both,chipfloat 6.5s ea
   <div class="j-stage">
     <div class="stage">
       <div class="spin"><div class="pwrap">
-      <img class="phone scrimg on" src="assets/screens/phone-1.webp" alt="Celular mostrando um site criado pela Próxima IA" width="620" height="1101" fetchpriority="high">
-      <img class="phone scrimg" src="assets/screens/phone-2.webp" alt="" aria-hidden="true" width="620" height="1101">
-      <img class="phone scrimg" src="assets/screens/phone-3.webp" alt="" aria-hidden="true" width="620" height="1101">
-      <img class="phone scrimg" src="assets/screens/phone-4.webp" alt="" aria-hidden="true" width="620" height="1101">
-      <img class="phone scrimg" src="assets/screens/phone-5.webp" alt="" aria-hidden="true" width="620" height="1101">
-      <img class="phone scrimg" src="assets/screens/phone-6.webp" alt="" aria-hidden="true" width="620" height="1101">
-      <img class="phone scrimg" src="assets/screens/phone-7.webp" alt="" aria-hidden="true" width="620" height="1101">
-      <img class="phone scrimg" src="assets/screens/phone-8.webp" alt="" aria-hidden="true" width="620" height="1101">
-      <img class="phone scrimg" src="assets/screens/phone-9.webp" alt="" aria-hidden="true" width="620" height="1101">
-      <img class="phone scrimg" src="assets/screens/phone-10.webp" alt="" aria-hidden="true" width="620" height="1101">
+      <img class="phone on" src="assets/screens/phone-main.webp" alt="Celular mostrando o atendimento com IA da Próxima IA no WhatsApp" width="1240" height="2202" fetchpriority="high">
       </div>
       </div></div>
       <div class="chips">
@@ -538,7 +523,7 @@ body.ready .chip2{animation:pop .6s var(--ease-out) 1.05s both,chipfloat 6.5s ea
             <div class="mini" style="position:relative">
               <div class="m-logo"><i></i>Sua Marca</div>
               <h4>Seu produto em destaque, do jeito que ele merece</h4>
-              <p>Fotos realistas, movimento ao rolar a página e um botão direto para o seu WhatsApp.</p>
+              <p>Fotos realistas do seu produto e movimento premium ao rolar a página. O cliente entende o valor e chama você.</p>
               <span class="m-btn">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2a9.9 9.9 0 0 0-8.5 14.96L2 22l5.2-1.5A9.9 9.9 0 1 0 12.04 2Z"/></svg>
                 Chamar no WhatsApp
@@ -618,11 +603,7 @@ body.ready .chip2{animation:pop .6s var(--ease-out) 1.05s both,chipfloat 6.5s ea
           <p>Tarefas repetitivas rodando sozinhas: follow-up, agendamento, planilhas e avisos, tudo no automático.</p>
         </div>
         <div class="card sc">
-          <span class="idx">05</span><h3>Máquina de Reels</h3>
-          <p>Pacotes mensais de vídeos com IA: sua empresa postando todo dia no Instagram e no YouTube, sem gravar nada.</p>
-        </div>
-        <div class="card sc">
-          <span class="idx">06</span><h3>Presença no Google</h3>
+          <span class="idx">05</span><h3>Presença no Google</h3>
           <p>Anúncios, perfil da empresa e SEO para quem procura pelo que você vende te encontrar primeiro.</p>
         </div>
       </div>
@@ -737,13 +718,12 @@ body.ready .chip2{animation:pop .6s var(--ease-out) 1.05s both,chipfloat 6.5s ea
     }
   }
 
-  /* journey: the phone spins 360 and swaps its screen, service by service, as you scroll (choreograph) */
+  /* journey: the phone spins 360 per service as you scroll (choreograph); a single crisp screen stays on it */
   var journey=d.getElementById('jornada'),spin=d.querySelector('.spin'),
-      scrs=Array.prototype.slice.call(d.querySelectorAll('.scrimg')),
       jsteps=Array.prototype.slice.call(d.querySelectorAll('.j-step')),
       chipsBox=d.querySelector('.chips');
   if(journey&&spin&&jsteps.length&&!reduce){
-    var stepsBox=d.querySelector('.j-steps'),jTick=false,curScr=-1,N=jsteps.length;
+    var stepsBox=d.querySelector('.j-steps'),jTick=false,N=jsteps.length;
     function jFrame(){
       jTick=false;
       var vh=innerHeight;
@@ -756,8 +736,6 @@ body.ready .chip2{animation:pop .6s var(--ease-out) 1.05s both,chipfloat 6.5s ea
       var e=sp<0.5?4*sp*sp*sp:1-Math.pow(-2*sp+2,3)/2;
       var ang=(k+e)*360;
       spin.style.transform='rotateY('+ang.toFixed(2)+'deg)';
-      var show=e>0.5?Math.min(k+1,N-1):k;
-      if(show!==curScr){curScr=show;scrs.forEach(function(s,i){s.classList.toggle('on',i===show)})}
       if(chipsBox){var co=1-Math.min(Math.max((scrollY-30)/(vh*0.3),0),1);chipsBox.style.opacity=co.toFixed(2)}
     }
     function jTickFn(){if(!jTick){jTick=true;requestAnimationFrame(jFrame)}}
