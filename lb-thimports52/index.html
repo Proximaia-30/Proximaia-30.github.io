@@ -41,7 +41,7 @@ footer .ic{display:flex;gap:14px;justify-content:center;margin-bottom:12px} foot
 .steps{counter-reset:s;list-style:none;display:grid;gap:10px;margin-top:12px} .steps li{counter-increment:s;display:flex;gap:12px;align-items:center;padding:14px;border-radius:16px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);font-size:15px;line-height:1.35} .steps li::before{content:counter(s);flex:0 0 32px;height:32px;border-radius:50%;display:grid;place-items:center;font-weight:700;background:linear-gradient(135deg,var(--c1),var(--c2))}
 details{margin-top:10px;padding:14px;border-radius:14px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);font-size:15px} summary{font-weight:600;cursor:pointer;min-height:24px} details p{color:var(--mu);margin-top:8px;line-height:1.4}
 .cta{margin-top:34px;padding:22px 18px;border-radius:22px;text-align:center;background:linear-gradient(135deg,color-mix(in srgb,var(--c1) 55%,#000),color-mix(in srgb,var(--c2) 70%,#000));border:1px solid rgba(255,255,255,.14)} .cta p{margin:6px 0 14px;color:#e4e4e7;font-size:14px}
-@media (prefers-reduced-motion:reduce){.lw::after{animation:none}.in,.card,.rv{transform:none;animation:fade .25s ease forwards}.rv{transition:opacity .25s ease}.btn:active{transform:none}}
+@media (prefers-reduced-motion:reduce){.lw::after{display:none}.in,.card,.rv{transform:none;animation:fade .25s ease forwards}.rv{transition:opacity .25s ease}.btn:active{transform:none}}
 @keyframes fade{from{opacity:0}to{opacity:1}}
 </style></head><body class="v-grid"><div class="bgfx"></div>
 <main>
