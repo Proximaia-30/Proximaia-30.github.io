@@ -49,6 +49,7 @@ input:focus,textarea:focus{outline:2px solid rgba(34,211,238,.55);outline-offset
 .modelo .acoes{display:flex;gap:6px;margin-top:10px;justify-content:flex-end}
 .icone{width:38px;height:38px;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--tx);font-size:15px;cursor:pointer;display:grid;place-items:center}
 .icone.del{color:var(--er)}
+.icone.armado{width:auto;min-width:96px;padding:0 12px;font-size:12.5px;font-weight:800;background:rgba(251,113,133,.16);border-color:rgba(251,113,133,.5)}
 .aviso{font-size:12.5px;color:var(--mu);margin-top:8px}
 .erro{color:var(--er);font-size:13.5px;margin-top:10px;line-height:1.4}
 .ok{color:var(--ok);font-size:13.5px;margin-top:10px}
@@ -198,6 +199,12 @@ input:focus,textarea:focus{outline:2px solid rgba(34,211,238,.55);outline-offset
     window.scrollTo(0, 0);
   }
 
+  function avisar(t) {
+    var st = $('status');
+    st.className = 'st dirty';
+    st.textContent = t;
+  }
+
   function marcarSujo(v) {
     sujo = v;
     var st = $('status');
@@ -270,7 +277,7 @@ input:focus,textarea:focus{outline:2px solid rgba(34,211,238,.55);outline-offset
           m.foto = url;
           renderModelos();
           marcarSujo(true);
-        }).catch(function () { alert('Não consegui usar essa foto. Tente outra.'); });
+        }).catch(function () { avisar('Não consegui usar essa foto. Tente outra.'); });
       });
       foto.appendChild(file);
       topo.appendChild(foto);
@@ -331,8 +338,18 @@ input:focus,textarea:focus{outline:2px solid rgba(34,211,238,.55);outline-offset
       var remover = document.createElement('button');
       remover.className = 'icone del'; remover.type = 'button'; remover.textContent = '✕';
       remover.setAttribute('aria-label', 'Remover modelo');
+      var armado = false, timerArme = null;
       remover.addEventListener('click', function () {
-        if (!confirm('Remover "' + (m.nome || 'este modelo') + '" da página?')) return;
+        if (!armado) {
+          armado = true;
+          remover.textContent = 'Remover?';
+          remover.classList.add('armado');
+          timerArme = setTimeout(function () {
+            armado = false; remover.textContent = '✕'; remover.classList.remove('armado');
+          }, 4000);
+          return;
+        }
+        clearTimeout(timerArme);
         dados.modelos.splice(i, 1);
         renderModelos(); marcarSujo(true);
       });
@@ -382,11 +399,11 @@ input:focus,textarea:focus{outline:2px solid rgba(34,211,238,.55);outline-offset
   function salvar() {
     if (salvando) return;
     coletar();
-    if (!dados.nome) { alert('Coloque o nome da loja.'); $('fNome').focus(); return; }
+    if (!dados.nome) { avisar('Coloque o nome da loja.'); $('fNome').focus(); return; }
     var digitos = (dados.whatsapp || '').replace(/\D/g, '');
-    if (digitos.length < 10) { alert('Confira o WhatsApp: precisa do DDD.'); $('fWhats').focus(); return; }
+    if (digitos.length < 10) { avisar('Confira o WhatsApp: precisa do DDD.'); $('fWhats').focus(); return; }
     var semNome = dados.modelos.filter(function (m) { return !m.nome; });
-    if (semNome.length) { alert('Todo modelo precisa de um nome.'); return; }
+    if (semNome.length) { avisar('Todo modelo precisa de um nome.'); return; }
 
     salvando = true;
     var b = $('btnSalvar');
@@ -408,7 +425,7 @@ input:focus,textarea:focus{outline:2px solid rgba(34,211,238,.55);outline-offset
         'campo': 'Algum campo passou do tamanho permitido.',
         'sessao': 'Sua sessão expirou. Entre de novo.'
       };
-      alert(textos[msg] || ('Não consegui salvar agora (' + msg + '). Tente de novo.'));
+      avisar(textos[msg] || 'Não consegui salvar agora. Tente de novo.');
     }).then(function () {
       salvando = false;
       b.disabled = false;
@@ -426,7 +443,7 @@ input:focus,textarea:focus{outline:2px solid rgba(34,211,238,.55);outline-offset
       mostrar('telaPainel');
       preencher();
     }).catch(function () {
-      alert('Não consegui abrir o painel. Verifique a internet e tente de novo.');
+      avisar('Não consegui abrir o painel. Verifique a internet e tente de novo.');
       mostrar('telaEntrada');
     });
   }
@@ -516,7 +533,7 @@ input:focus,textarea:focus{outline:2px solid rgba(34,211,238,.55);outline-offset
       $('logoPrev').src = url;
       $('logoPrev').style.visibility = 'visible';
       marcarSujo(true);
-    }).catch(function () { alert('Não consegui usar essa imagem. Tente outra.'); });
+    }).catch(function () { avisar('Não consegui usar essa imagem. Tente outra.'); });
   });
   window.addEventListener('beforeunload', function (e) {
     if (sujo) { e.preventDefault(); e.returnValue = ''; }
